@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bug Tracking System</title>
+</head>
+<body>
+    <h1>Simple Bug Tracking System</h1>
+    <a href="{% url 'bug_create' %}">+ Add New Bug</a>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created At</th>
+        </tr>
+
+        {% for bug in bugs %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ bug.title }}</td>
+            <td>{{ bug.priority }}</td>
+            <td>{{ bug.status }}</td>
+            <td>{{ bug.created_at }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No bugs added yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
